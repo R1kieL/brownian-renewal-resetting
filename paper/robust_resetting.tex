@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=24.5mm,right=24.5mm,top=21mm,bottom=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage[hidelinks,pdfauthor={},pdftitle={Sharp bounds for Brownian search with renewal resetting}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\KM}{\mathcal K}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\erfc}{\operatorname{erfc}}
+\newcommand{\Gam}{\operatorname{Gamma}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\1}{\mathbf 1}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Sharp bounds for Brownian search\\[2pt] with renewal resetting\par}
+\vspace{6pt}
+{\small Research manuscript \(\cdot\) 27 November 2026}
+\end{center}
+
+\begin{abstract}
+How fast can a Brownian particle find a target if the same reset clock must serve every target distance? For a point on the line and any specified lower distance \(L>0\), we prove that the least possible worst-case value of \(D\E T(x)/x^2\) on \(x\ge L\) is exactly 4. A mixture of exponential clocks attains the bound. For a disk of radius \(a\) in the plane, the corresponding sharp time scale is \(4r^2\log^2(r/a)/D\), with the same uniform guarantee beyond any \(r_0>a\). In dimensions \(d\ge3\) a uniform large-distance bound of order \(r^d(\log r)^\beta\) exists precisely for \(\beta>1\), in fixed length units. A positive symmetric integral kernel gives these bounds and proves global optimality of the conjugate target densities proposed by Evans and Ray. The protocols have independent, identically distributed positive intervals and instantaneous returns.
+\end{abstract}
+
+\section{One clock for unknown target distances}
+
+A Brownian searcher with generator \(D\Delta\) starts at its home position. A target, fixed throughout a search, absorbs the particle on first contact. After each unsuccessful attempt the particle returns home instantaneously and starts an independent attempt. The clock has one prescribed probability law \(\psi\) on \((0,\infty)\). Its intervals are independent of the trajectory and of each other. We allow atoms and an infinite mean interval. The law can use the diffusivity, the target radius and a lower bound on distance. It has no access to the actual distance or the history of attempts. In particular, when a clock uses a random rate, it draws that rate afresh on each attempt.
+
+For a known distance one can tune a deterministic interval to minimize the mean first-passage time among renewal clocks \cite{pal}. What performance can a \emph{single} clock guarantee when the distance ranges over arbitrarily many scales? Write \(M_\psi(r)\) for the mean discovery time at distance \(r\). For a point on the line we show that
+\begin{equation}
+ \min_\psi\ \sup_{x\ge L}\frac{D M_\psi(x)}{x^2}=4
+ \qquad(L>0).
+ \label{eq:line}
+\end{equation}
+For each specified \(L\) the clock is chosen once, before the distance \(x\) is known. The supremum allows individual distances to have a scaled time below 4. The corresponding planar result applies to distance \(r\) from home to the \emph{center} of a disk, with \(r>a\).
+
+Evans and Ray treated a target sampled once from a known prior. They identified a conjugate prior for a prescribed clock by stationarity of the prior-averaged time and checked minimization numerically in two families \cite{ER}. We obtain a global certificate for that optimization and use a sequence of test priors to derive worst-case bounds. Previous work treated power-law renewal intervals \cite{nagar} and the finiteness of first-passage means under heavy-tailed resets \cite{maso}. A clock that retains absolute elapsed time can beat 4. For example, the idealized rate \(1/t\), singular at the initial instant, gives \(DM/x^2=e^{2\gamma}\simeq3.17\), where \(\gamma\) is Euler's constant \cite{KT}. Spatial reset rates on a bounded domain provide another information model \cite{garcia}.
+
+\clearpage
+\section{A spatial representation of the search time}
+
+In \(d\ge2\) the target is a ball of radius \(a>0\). Translate its center to the origin and start the particle at radius \(r>a\). On the line, take \(a=0\) and \(r>0\) for a point target. Let \(H_r\) be the first-passage time without resetting, with value \(+\infty\) on escape. Define the single-attempt success probability \(f(r)=\Prob(H_r\le\tau)\) and mean duration \(A(r)=\E[\min(H_r,\tau)]\), where \(\tau\sim\psi\). Both success and failure have positive probability at every finite exterior distance. Whether attempt \(n\) starts depends only on its predecessors. Independence and Tonelli's theorem give the renewal formula, even when \(A(r)=\infty\) \cite{pal,ER},
+\[
+ M_\psi(r)=\sum_{n\ge1}(1-f(r))^{n-1}A(r)=A(r)/f(r).
+\]
+
+\begin{lemma}[Radial kernel]\label{lem:kernel}
+Set \(m(\dd r)=r^{d-1}\dd r\) and \(s(r)=\int_a^r z^{1-d}\dd z\). Then
+\begin{equation}
+ D A(r)=(\KM f)(r)=\int_a^\infty K(r,y) f(y)\,m(\dd y),
+ \qquad K(r,y)=s\big(\min(r,y)\big).
+ \label{eq:kernel}
+\end{equation}
+The equality holds in the extended nonnegative reals.
+\end{lemma}
+\begin{proof}
+First fix \(\tau=t\). Write \(Q_t(r)=\Prob(H_r>t)\), \(F_t=1-Q_t\), and \(A_t=\int_0^t Q_v\dd v\). Integrating the backward heat equation gives
+\[
+ D(r^{d-1} A_t')'=-r^{d-1}F_t,\qquad A_t(a)=0 .
+\]
+For fixed \(t>0\), hitting the ball requires a displacement of at least \(r-a\) towards its center along the initial radial axis. The reflection principle gives \(F_t(r)\le\erfc((r-a)/\sqrt{4Dt})\). Also \(0\le t-A_t(r)\le tF_t(r)\). The flux \(r^{d-1}A_t'(r)\) has a finite limit at infinity by the integrability of the right-hand side. A nonzero limit would give \(|A_t(2r)-A_t(r)|\ge c\int_r^{2r}y^{1-d}\dd y\) for large \(r\), contradicting the Gaussian bound in every dimension. Hence \(D r^{d-1}A_t'(r)=\int_r^\infty y^{d-1}F_t(y)\dd y\). Integrate from \(a\) to \(r\) and interchange the nonnegative integrals. This holds for every finite \(t\). Averaging against any probability law on \((0,\infty)\) now uses only Tonelli's theorem.
+\end{proof}
+
+\begin{theorem}[Global optimality for a target prior]\label{thm:prior}
+Let \(p\ge0\) be a measurable target weight finite \(m\)-almost everywhere, and write \(h=\sqrt{p}\). The weighted search time admits the nonnegative decomposition
+\begin{align}
+ D\int p\,M_\psi\dd m
+ &= \iint K(x,y)h(x)h(y)\,m(\dd x)m(\dd y) \nonumber\\
+ &\quad+\frac12\iint K(x,y) f(x)f(y)
+ \left(\frac{h(x)}{f(x)}-\frac{h(y)}{f(y)}\right)^2 m(\dd x)m(\dd y).
+ \label{eq:gap}
+\end{align}
+When the first term is finite and \(p\) is nonzero, equality with that lower bound holds exactly when \(h/f\) is constant almost everywhere. Thus for any clock with \(0<Z=\int f^2\dd m<\infty\) and finite conjugate mean, the prior \(p=f^2/Z\) makes the clock globally optimal over all renewal laws.
+\end{theorem}
+\begin{proof}
+Use \(DM_\psi=\KM f/f\) and symmetrize the integrand in \(x,y\). The pointwise identity \(u^2+v^2=2uv+(u-v)^2\) with \(u=h(x)\sqrt{f(y)/f(x)}\) and \(v=h(y)\sqrt{f(x)/f(y)}\) gives \eqref{eq:gap} before integration. The kernel is strictly positive for exterior points, so a vanishing square requires a constant ratio. This square completion is the quadratic form of a nonlocal ground-state representation \cite{ground}.
+\end{proof}
+
+The density in Theorem~\ref{thm:prior} is relative to \(r^{d-1}\dd r\). The radial distance density with respect to \(\dd r\) therefore includes that factor. On the line with prior \(p(x)=2\kappa e^{-2\kappa x}\), the exponential clock of rate \(D\kappa^2\) has \(f=e^{-\kappa x}\) and attains \(1/(D\kappa^2)\). In units \(D=\kappa=1\), an equal per-attempt mixture of inverse lengths \(0.45,1.6\) gives mean \(1.2661296456\). Direct integration of the square in \eqref{eq:gap} gives \(0.2661296456\). The prior and candidate in this example come from Ref.~\cite{ER}.
+
+\section{The one-dimensional minimax bound}
+
+For the point target, \(m(\dd x)=\dd x\) and \(s(x)=x\). Write \((\HH g)(u)=\int_0^\infty \min(u,v)g(v)\dd v\). In particular \(D M_\psi=\HH f/f\). The mechanism producing the sharp constant is a test on a finite window of distance scales.
+
+\begin{lemma}[Logarithmic window]\label{lem:window}
+For any measurable \(g:(0,\infty)\to(0,\infty)\) and \(0<L<U<\infty\),
+\begin{equation}
+ \frac{1}{\log(U/L)}\int_L^U
+ \frac{(\HH g)(u)}{u^2g(u)}\,\frac{\dd u}{u}
+ \ \ge\ 4-\frac{8(1-\sqrt{L/U})}{\log(U/L)} .
+ \label{eq:window}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the square completion of \eqref{eq:gap} with \(K(u,v)=\min(u,v)\), \(f=g\), and test weight \(p(u)=u^{-3}\1_{[L,U]}(u)\). Its square root has tail integral \(2[\max(z,L)^{-1/2}-U^{-1/2}]\) for \(0\le z\le U\), and zero beyond \(U\). Since \(\min(u,v)=\int_0^\infty \1_{z<u}\1_{z<v}\dd z\), the lower bound is the squared tail integrated over \(z\). This gives \(4[\log(U/L)-2(1-\sqrt{L/U})]\). Dividing by the logarithmic width proves the claim.
+\end{proof}
+
+For every \(L>0\), the supremum over \(u\ge L\) dominates the average on \([L,U]\). Let \(U\to\infty\), then take the infimum over \(L\). This gives \(\limsup_{u\to\infty}(\HH g)(u)/(u^2g(u))\ge4\), also when a window integral is infinite. To see where the constant and the attaining power come from, measure \(u\) in fixed units, put \(u=e^s\), and set \(j(s)=e^{3s/2}g(e^s)\). Then
+\[
+ \frac{(\HH g)(e^s)}{e^{2s}g(e^s)}
+ =\frac{\int_{\mathbb R}e^{-|s-v|/2}j(v)\dd v}{j(s)} .
+\]
+The kernel on logarithmic distance has mass 4. Equivalently, \(\min(u,v)/(uv)\) is the kernel of \(CC^*\) for the classical Hardy averaging operator \(Cw(u)=u^{-1}\int_0^u w(v)\dd v\), whose \(L^2\) norm is 2 \cite{hardy}. A constant \(j\) would attain 4 at every scale and require a success probability proportional to \(u^{-3/2}\), unbounded near the origin. This suggests regularizing the power at short distances.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.96\linewidth]{distance_scaling.pdf}
+\caption{The left panel uses the exact scaled mean for the attaining clock and for an exponential clock of rate \(D/\ell^2\). The horizontal line marks the minimax value and the dot marks \(x/\ell=\varphi\). On the right, replacing the gamma shape by \(1<k<2\) gives the far-distance coefficient \(1/[(k-1)(2-k)]\) by integrating \(f=(1+x/\ell)^{-k}\). Lemma~\ref{lem:window} supplies the lower bound for clocks outside this family.}
+\label{fig:line}
+\end{figure}
+
+Choose a length \(\ell>0\). On every attempt independently draw an inverse length \(\lambda\sim\Gam(3/2,\text{rate }\ell)\) and an exponential waiting time of rate \(D\lambda^2\). The first-passage transform for a fixed \(\lambda\) is \(e^{-\lambda x}\), so the success profile is \(f(x)=(1+x/\ell)^{-3/2}\). Integrating its tail in \eqref{eq:kernel} gives
+\begin{align}
+ D A(x)&=4\ell^2\big[\sqrt{1+x/\ell}-1\big], \nonumber\\
+ \frac{D M_\psi(x)}{x^2}&=B(x/\ell),\qquad
+ B(z)=4\,\frac{(1+z)^2-(1+z)^{3/2}}{z^2}.
+ \label{eq:profile}
+\end{align}
+For \(z>0\), \(B(z)\le4\) precisely when \((1+z)^{3/2}\ge1+2z\), or \(z\ge\varphi=(1+\sqrt5)/2\). Also \(B(z)\to4\) as \(z\to\infty\). Choosing \(\ell\le L/\varphi\) proves \eqref{eq:line}, including attainment. Figure~\ref{fig:line} compares the clock with a single-rate protocol. A predetermined distance cutoff \(L>0\) matters. For any proper clock, \(A(x)\ge c x\) for sufficiently small \(x\), since it has positive probability of running beyond some fixed \(t>0\) and \(Q_v(x)=\operatorname{erf}(x/\sqrt{4Dv})\) on the line. Hence the ratio diverges at the origin.
+
+There is a cost to uniformly efficient search. For \(\E\tau<\infty\), taking \(x\to\infty\) in \eqref{eq:kernel} gives \(\int_0^\infty y f(y)\dd y=D\E\tau\). Monotonicity of \(f\) then gives \(x^2 f(x)\to0\) by integration over \([x/2,x]\). Since \(A(x)\to\E\tau>0\), the scaled time \(D M_\psi(x)/x^2\) tends to infinity. The attaining clock has survival \(\E[e^{-D\lambda^2t}]\asymp t^{-3/4}\), as follows by rescaling \(\lambda\) in its gamma integral. Its mean interval is infinite and each finite-distance mean discovery time is finite. A target truncates the successful attempt.
+
+\section{Planar targets and the role of recurrence}
+
+For a disk of radius \(a\), the radial coordinate in Lemma~\ref{lem:kernel} is \(u=s(r)=\log(r/a)\). Put \(g(u)=r^2 f(r)\) with \(r=ae^u\). Changing variables gives exactly
+\begin{equation}
+ \frac{D M_\psi(r)}{r^2\log^2(r/a)}
+ =\frac{(\HH g)(u)}{u^2g(u)} .
+ \label{eq:map}
+\end{equation}
+Thus the same window test applies. To turn it into a minimax result one must realize an appropriate function \(g\) by a reset clock in the plane.
+
+\begin{lemma}[Realizing powers by randomizing the rate]\label{lem:powers}
+In \(d\ge2\), every profile \(f_k(r)=(a/r)^k\), \(k>d-2\), is realized by a mixture of exponential clocks. For each attempt draw independent unit-rate gamma variables of shapes \(k/2\) and \((k-d+2)/2\), say \(G_1,G_2\), and set the exponential rate to \(4D G_1G_2/a^2\).
+\end{lemma}
+\begin{proof}
+Write \(\eta=d/2-1\). For a clock of rate \(D\lambda^2\), the decaying radial solution of \(D\Delta F=D\lambda^2 F\) with \(F(a)=1\) is \(F_\lambda(r)=(a/r)^\eta K_\eta(\lambda r)/K_\eta(\lambda a)\), with \(K_\eta\) the modified Bessel function \cite{em}. The product of the two gamma variables yields \(z=a\lambda=2\sqrt{G_1G_2}\) with density \(z^{w-1}K_\eta(z)/N\), where \(w=k-\eta\) and \(N=2^{w-2}\Gamma(k/2)\Gamma((k-d+2)/2)\). This follows by changing variables in their joint density and using the integral representation of \(K_\eta\). Write \(\rho=r/a\). Averaging \(F_\lambda\) cancels its Bessel denominator and leaves \(\rho^{-\eta}\int_0^\infty z^{w-1}K_\eta(\rho z)\dd z/N=\rho^{-k}\), by the Mellin identity \cite{dlmf}
+\[
+ \int_0^\infty z^{w-1}K_\eta(z)\dd z
+ =2^{w-2}\Gamma((w+\eta)/2)\Gamma((w-\eta)/2),\qquad w>|\eta|.
+\]
+\end{proof}
+
+\begin{theorem}[Sharp planar search time]\label{thm:plane}
+For every \(r_0>a\),
+\begin{equation}
+ \min_\psi\ \sup_{r\ge r_0}
+ \frac{D M_\psi(r)}{r^2\log^2(r/a)}=4 .
+ \label{eq:plane}
+\end{equation}
+\end{theorem}
+\begin{proof}
+The lower bound follows from \eqref{eq:map} and Lemma~\ref{lem:window}. For the construction draw \(V\) from a gamma law of shape \(3/2\) and rate \(b>0\) on each attempt. Use Lemma~\ref{lem:powers} at \(k=2+V\). Averaging the powers gives
+\[
+ f(r)=(a/r)^2(1+u/b)^{-3/2},\qquad
+ g(u)=a^2(1+u/b)^{-3/2}.
+\]
+Hence \eqref{eq:map} equals \(B(u/b)\) from \eqref{eq:profile}. Choosing \(b\le\log(r_0/a)/\varphi\) gives the stated supremum.
+\end{proof}
+
+Here too, a finite mean interval precludes a bounded worst-case ratio. If \(m_1=\E\tau<\infty\), then \(D m_1=\int_0^\infty v g(v)\dd v\) by monotone convergence in the planar kernel. Also \(A(r)\to m_1>0\). A uniform bound in \eqref{eq:map} would force \(g(u)\ge c/u^2\) at all sufficiently large \(u\), contradicting the integrability of \(ug(u)\).
+
+On a \emph{finite} experimental range ending at \(R\), a capped interval \(\min(\tau,T_c)\) approximates the guarantee with a finite mean. Put \(\delta=\Prob(\tau>T_c)\). Capping can remove at most \(\delta\) from the single-attempt success probability and can only shorten the attempt. Thus for every \(r\le R\) in the exterior, \(M_{\mathrm{cap}}(r)\le M_\psi(r)/(1-\delta/f(R))\) whenever \(\delta<f(R)\). This applies to both the line and the plane.
+
+\section{Transient dimensions}
+
+In \(d\ge3\), the free particle has positive escape probability \(1-(a/r)^{d-2}\), obtained from the exterior harmonic hitting probability. A finite mean search time at even one exterior distance now requires \(\E\tau<\infty\), since \(A(r)\ge[1-(a/r)^{d-2}]\E\tau\). Write \(\rho=r/a\) to express large-distance scales in dimensionless form.
+
+\begin{theorem}[Logarithmic threshold]\label{thm:transient}
+For \(d\ge3\) and \(\beta\in\mathbb R\), a renewal clock satisfying
+\begin{equation}
+ M_\psi(r)=O\!\left((a^2/D)\rho^d(1+\log\rho)^\beta\right)
+ \quad(r\to\infty)
+ \label{eq:envelope}
+\end{equation}
+exists if and only if \(\beta>1\). Every clock with finite mean interval satisfies \(D M_\psi(r)/(a^2\rho^d)\to\infty\).
+\end{theorem}
+\begin{proof}
+Let \(m_1=\E\tau<\infty\). At fixed \(t\), \(A_t(r)\to t\) as \(r\to\infty\), so \(A(r)\to m_1\) by domination. As \(s(r)\uparrow a^{2-d}/(d-2)>0\), \eqref{eq:kernel} implies \(\int_{2a}^\infty r^{d-1}f(r)\dd r<\infty\). The profile \(f\) is decreasing since any continuous path from larger radius must first hit the smaller sphere, and the strong Markov property restarts its first-passage law there. Integration over \([r/2,r]\) gives \(r^d f(r)\to0\), proving the asserted divergence. If \eqref{eq:envelope} holds, \(A(r)\to m_1>0\) forces \(f(r)\ge c\rho^{-d}(1+\log\rho)^{-\beta}\) for large \(r\). Integrability requires \(\int^\infty (1+v)^{-\beta}\dd v<\infty\).
+
+For \(\beta>1\), take \(V\sim\Gam(\beta,\text{rate }1)\) afresh each time and use Lemma~\ref{lem:powers} at \(k=d+V\). The resulting profile is \(f(r)=\rho^{-d}(1+\log\rho)^{-\beta}\). The conditional mean interval is \(a^2/[D(k-2)(k-d)]\), by the inverse moments of the two gamma variables. Its average is finite precisely for this construction with \(\beta>1\). Hence \(M_\psi(r)\sim m_1\rho^d(1+\log\rho)^\beta\).
+\end{proof}
+
+The threshold concerns the displayed logarithmic-power family. Its proof identifies the volume integral that limits success probabilities at large radius. In the plane this constraint involves the unbounded radial scale \(\log(r/a)\), which accounts for the extra squared logarithm in the minimax time.
+
+\section{Which target priors attain the lower bound on the line?}
+
+The target prior in Theorem~\ref{thm:prior} can also be specified first. Assume a positive distance density \(p\) with \(0<p(0+)<\infty\) and finite lower bound in \eqref{eq:gap}. Define \(h(x)=\sqrt{p(x)/p(0+)}\), assume \(h(\infty)=0\), and let \(h\) be locally absolutely continuous on \((0,\infty)\). Then a renewal clock attains the lower bound exactly when
+\begin{equation}
+ q(u)=-h'(\sqrt u)
+ \quad\text{has a completely monotone representative on }(0,\infty).
+ \label{eq:inverse}
+\end{equation}
+Complete monotonicity means \((-1)^n q^{(n)}(u)\ge0\) for every \(n\ge0\). The clock, when it exists, is unique on the stated class of strictly positive finite intervals.
+
+Indeed the reflection principle gives \(f(x)=\E\,\erfc(x/\sqrt{4D\tau})\). If \(\mu\) is the law of \(w=(4D\tau)^{-1}\), differentiation is justified on \(x\ge x_0>0\) by boundedness of \(\sqrt w\,e^{-w x_0^2}\). This gives
+\[
+ -f'(\sqrt u)=\frac{2}{\sqrt\pi}\int_0^\infty \sqrt w\,e^{-wu}\mu(\dd w).
+\]
+Equality in \eqref{eq:gap} forces \(f=h\), since \(f(0+)=h(0+)=1\). Conversely, Bernstein's Laplace representation of a completely monotone function gives \(q(u)=\int_{[0,\infty)}e^{-wu}\nu(\dd w)\). The normalization \(\int_0^\infty q(x^2)\dd x=1\) rules out mass at zero and makes \(\mu(\dd w)=(\sqrt\pi/2)w^{-1/2}\nu(\dd w)\) a probability law. Integrating the derivative recovers \(h\). Uniqueness follows from uniqueness of the Laplace representation. This is the normal-scale-mixture criterion applied to the derivative of a success probability \cite{andrews}.
+
+For a half-Gaussian distance density, \(h=e^{-c x^2}\) with \(c>0\), and \(q(u)=2c\sqrt u\,e^{-cu}\) increases near zero. In fact the \emph{infimum} lies strictly above the lower bound. To see this, take a compact interval \(J\subset(0,\infty)\) on which \(h\) is strictly concave. Every success profile \(f\) is convex there, since each complementary error function in its mixture is convex for \(x>0\). Put \(v=\log(f/h)\). Up to the fixed normalization of \(h\), the square integrand in \eqref{eq:gap} is \(K(x,y)h(x)h(y)[\cosh(v(x)-v(y))-1]\). On \(J^2\) its integral bounds a positive constant times \(\int_J|v-\bar v_J|^2\dd x\), by \(\cosh w-1\ge w^2/2\). If the infimum of the excess were zero, a subsequence of rescaled convex functions \(e^{-\bar v_J}f\) would converge to \(h\) almost everywhere on \(J\). Passing the convexity inequality to the limit at three distinct points of convergence contradicts strict concavity.
+
+For the distance \(|N(0,\sigma^2)|\), the first term of \eqref{eq:gap} is \(4(\sqrt2-1)\sigma^2\). This follows by integrating the squared tail of \(\sqrt p\) as in Lemma~\ref{lem:window}. Pinsky computed benchmarks for Gaussian targets in the periodic, Poisson and Brownian-bridge models \cite{pinsky}. With our generator, the fixed period \(1.41\sigma^2/D\) gives \(D\int p M\dd x/\sigma^2\simeq1.67486138\), consistent with his rounded periodic result after setting \(D_{\rm Pinsky}=2D\). This feasible time bounds the dimensionless infimum over all renewal laws from above. The number \(4(\sqrt2-1)\simeq1.65685425\) lies strictly below that infimum. The exact infimum and an optimizing protocol remain undetermined here. Dependent intervals selected after failed attempts pose a distinct minimax problem.
+
+\begin{thebibliography}{10}\small
+\setlength{\itemsep}{1pt}
+\bibitem{pal} A. Pal and S. Reuveni, First passage under restart, \href{https://doi.org/10.1103/PhysRevLett.118.030603}{Phys. Rev. Lett. \textbf{118}, 030603 (2017)}.
+\bibitem{ER} M. R. Evans and S. Ray, Stochastic resetting prevails over sharp restart for broad target distributions, \href{https://doi.org/10.1103/2wpq-gl2j}{Phys. Rev. Lett. \textbf{134}, 247102 (2025)}. \href{https://arxiv.org/html/2410.01941v2}{Full derivation and supplement}.
+\bibitem{nagar} A. Nagar and S. Gupta, Diffusion with stochastic resetting at power-law times, \href{https://doi.org/10.1103/PhysRevE.93.060102}{Phys. Rev. E \textbf{93}, 060102(R) (2016)}.
+\bibitem{maso} A. Mas\'o-Puigdellosas, D. Campos, and V. M\'endez, Transport properties and first-arrival statistics of random motion with stochastic reset times, \href{https://doi.org/10.1103/PhysRevE.99.012141}{Phys. Rev. E \textbf{99}, 012141 (2019)}.
+\bibitem{KT} {\L}. Ku\'smierz and T. Toyoizumi, Robust random search with scale-free stochastic resetting, \href{https://doi.org/10.1103/PhysRevE.100.032110}{Phys. Rev. E \textbf{100}, 032110 (2019)}.
+\bibitem{garcia} G. Garc\'ia-Valladares, A. Prados, A. Manacorda, and C. A. Plata, How target distributions shape optimal stochastic resetting, \href{https://doi.org/10.1103/9m8d-yjhw}{Phys. Rev. E \textbf{113}, 024107 (2026)}.
+\bibitem{ground} R. L. Frank and R. Seiringer, Non-linear ground state representations and sharp Hardy inequalities, \href{https://arxiv.org/abs/0803.0503}{J. Funct. Anal. \textbf{255}, 3407--3430 (2008)}.
+\bibitem{hardy} G. H. Hardy, J. E. Littlewood, and G. P\'olya, \emph{Inequalities}, 2nd ed. (\href{https://assets.cambridge.org/97805213/58804/toc/9780521358804_toc.pdf}{Cambridge University Press}, 1952), Ch.~IX.
+\bibitem{em} M. R. Evans and S. N. Majumdar, Diffusion with resetting in arbitrary spatial dimension, \href{https://doi.org/10.1088/1751-8113/47/28/285001}{J. Phys. A \textbf{47}, 285001 (2014)}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/10.43.E19}{Eq.~10.43.19} and \href{https://dlmf.nist.gov/10.32}{Sec.~10.32}.
+\bibitem{andrews} D. F. Andrews and C. L. Mallows, Scale mixtures of normal distributions, \href{https://doi.org/10.1111/j.2517-6161.1974.tb00989.x}{J. R. Stat. Soc. B \textbf{36}, 99--102 (1974)}.
+\bibitem{pinsky} R. G. Pinsky, Comparison of Brownian jump and Brownian bridge resetting in search for Gaussian target on the line and in space, \href{https://doi.org/10.1088/1751-8121/ace865}{J. Phys. A \textbf{56}, 335004 (2023)}.
+\end{thebibliography}
+\end{document}

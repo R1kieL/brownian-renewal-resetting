@@ -1,0 +1,8 @@
+/RESEARCH_MEMORY.md
+/SESSION_NOTES.md
+.venv/
+__pycache__/
+*.py[cod]
+*.aux
+*.log
+*.out
