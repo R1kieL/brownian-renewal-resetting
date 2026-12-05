@@ -36,7 +36,7 @@ The bibliography identifies which results and comparison models were already kno
 
 [![Reproduce paper](https://github.com/R1kieL/brownian-renewal-resetting/actions/workflows/reproduce.yml/badge.svg?branch=main)](https://github.com/R1kieL/brownian-renewal-resetting/actions/workflows/reproduce.yml?query=branch%3Amain)
 
-**Manuscript.** *Sharp bounds for Brownian search with renewal resetting* (2026). AI-assisted working manuscript, v0.1. The manuscript has no author byline. [Versioned PDF](https://github.com/R1kieL/brownian-renewal-resetting/blob/v0.1/output/pdf/robust_resetting.pdf)
+**Manuscript.** *Sharp bounds for Brownian search with renewal resetting* (2026). AI-assisted working manuscript, v0.1. The manuscript has no author byline. [Versioned PDF](https://github.com/R1kieL/brownian-renewal-resetting/blob/v0.1/output/pdf/robust_resetting.pdf) · [Manuscript BibTeX](CITATION.bib)
 
 **Code.** GitHub’s **Cite this repository** exports the citation for the v0.1 verification code, credited to R1kieL. The manuscript and figures carry CC BY 4.0 and the Python code carries MIT. [Machine-readable citation](CITATION.cff) · [License](LICENSE)
 
